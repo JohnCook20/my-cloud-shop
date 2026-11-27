@@ -1,14 +1,14 @@
 <?php
 
 // Simple database connection
-$serverName = "tcp:mycardiffmet.database.windows.net,1433";
+$serverName = getenv('DB_SERVER');
 
 $connectionOptions = array(
-    "Database" => "myDatabase",
-    "Uid" => "myadmin",
-    "PWD" => "Abcdefgh0!",
+    "Database" => getenv('DB_NAME'),
+    "Uid" => getenv('DB_USER'),
+    "PWD" => getenv('DB_PASS'),
     "Encrypt" => 1,
-    "TrustServerCertificate" => 1
+    "TrustServerCertificate" => 0
 );
 
 // Process form submission
