@@ -20,3 +20,9 @@ $c2 = sqlsrv_connect(getenv('DB_SERVER'), array(
     "TrustServerCertificate" => 0
 ));
 echo $c2 ? "Login to master: OK<br>" : "Login to master: FAILED<br>";
+$r = sqlsrv_query($c2, "SELECT name, LEN(name + 'x') - 1 AS len FROM sys.databases");
+while ($row = sqlsrv_fetch_array($r, SQLSRV_FETCH_ASSOC)) {
+    echo "DB: [" . htmlspecialchars($row['name']) . "] length " . $row['len'] . "<br>";
+}
+$ren = sqlsrv_query($c2, "ALTER DATABASE [ myDatabase] MODIFY NAME = [myDatabase]");
+echo $ren ? "Renamed OK<br>" : "Rename failed: " . print_r(sqlsrv_errors(), true);
