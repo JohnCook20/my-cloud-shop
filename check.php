@@ -24,5 +24,4 @@ $r = sqlsrv_query($c2, "SELECT name, LEN(name + 'x') - 1 AS len FROM sys.databas
 while ($row = sqlsrv_fetch_array($r, SQLSRV_FETCH_ASSOC)) {
     echo "DB: [" . htmlspecialchars($row['name']) . "] length " . $row['len'] . "<br>";
 }
-$ren = sqlsrv_query($c2, "ALTER DATABASE [ myDatabase] MODIFY NAME = [myDatabase]");
-echo $ren ? "Renamed OK<br>" : "Rename failed: " . print_r(sqlsrv_errors(), true);
+
