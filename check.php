@@ -1,18 +1,12 @@
-<?php
-$code = file_get_contents(__DIR__ . '/process_register.php');
-echo "process_register.php uses getenv: " . (strpos($code, 'getenv') !== false ? 'YES' : 'NO (old code deployed)') . "<br>";
-echo "Hardcoded old server still present: " . (strpos($code, 'mycardiffmet.database') !== false ? 'YES' : 'no') . "<br>";
-echo "Server: " . getenv('DB_SERVER') . "<br>";
+$pw = getenv('DB_PASS');
+echo "Password has leading/trailing whitespace: " . ($pw !== trim($pw) ? 'YES' : 'no') . "<br>";
+echo "Password special characters: " . preg_match_all('/[^A-Za-z0-9]/', $pw) . "<br>";
 
-$conn = sqlsrv_connect(getenv('DB_SERVER'), array(
-    "Database" => getenv('DB_NAME'),
+$c2 = sqlsrv_connect(getenv('DB_SERVER'), array(
+    "Database" => "master",
     "Uid" => getenv('DB_USER'),
-    "PWD" => getenv('DB_PASS'),
+    "PWD" => $pw,
     "Encrypt" => 1,
     "TrustServerCertificate" => 0
 ));
-if ($conn) {
-    echo "CONNECTED<br>";
-} else {
-    foreach (sqlsrv_errors() as $e) { echo htmlspecialchars($e['message']) . "<br>"; }
-}
+echo $c2 ? "Login to master: OK<br>" : "Login to master: FAILED<br>";
